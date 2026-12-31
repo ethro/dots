@@ -180,7 +180,9 @@ goto_preview.setup({
 require("todo-comments").setup({})
 
 -- overseer ----------------------------
-require("overseer").setup()
+require("overseer").setup({
+  dap = true,
+})
 vim.keymap.set("n", "<leader>Oo", "<cmd>OverseerRun<CR>", { desc = "OverseerRun" })
 vim.keymap.set("n", "<leader>Ot", "<cmd>OverseerToggle<CR>", { desc = "OverseerToggle" })
 
@@ -260,9 +262,15 @@ local languages = {
 
 local installed = require("nvim-treesitter.config").get_installed()
 local treesitter = require("nvim-treesitter")
+local treesitter_context = require("treesitter-context")
 
 treesitter.setup({
   install_dir = vim.fn.stdpath("data") .. "/site",
+})
+
+treesitter_context.setup({
+  enabled = true,
+  max_lines = 3,
 })
 
 treesitter.install(vim
@@ -449,6 +457,7 @@ local conform = require("conform").setup({
     cpp = { "clang-format" },
     json = { "clang-format" },
     lua = { "stylua" },
+    markdown = { "rumdl" },
     python = { "ruff" },
     sh = { "shfmt" },
     tcl = { "tclfmt" },

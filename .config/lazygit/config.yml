@@ -3,6 +3,8 @@ git:
     - # pager: delta --dark --paging=never --syntax-theme base16-256 --diff-so-fancy --pager bat
       command: delta  --dark --paging=never
       colorArg: always
+os:
+  editPreset: 'nvim'
 gui:
   sidePanelWidth: 0.2
   expandFocusedSidePanel: true

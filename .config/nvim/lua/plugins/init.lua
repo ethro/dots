@@ -34,6 +34,7 @@ vim.pack.add({
 
   -- Syntax and editing
   gh("nvim-treesitter/nvim-treesitter"),
+  gh("nvim-treesitter/nvim-treesitter-context"),
 
   -- Diagnostics and command line
   -- gh("rachartier/tiny-cmdline.nvim"), -- review
@@ -82,6 +83,7 @@ vim.pack.add({
 
   -- To review ---------------------------------------------------------------
   gh("zk-org/zk-nvim"),
+  gh("derektata/lorem.nvim"),
 
   -- File navigation
   -- gh("nvim-telescope/telescope.nvim"),

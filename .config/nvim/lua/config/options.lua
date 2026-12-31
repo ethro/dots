@@ -32,7 +32,7 @@ vim.diagnostic.config({
 })
 
 vim.g.mapleader = " "
-vim.g.maplocalleader = " "
+vim.g.maplocalleader = "\\"
 
 vim.o.termguicolors = true -- enable 24-bit colors
 vim.o.swapfile = false

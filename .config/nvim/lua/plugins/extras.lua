@@ -117,3 +117,10 @@ vim.api.nvim_set_keymap("v", "<leader>zf", ":'<,'>ZkMatch<CR>", opts)
 
 -- quicker -----------------------------
 require("quicker").setup({})
+
+-- lorem
+require("lorem").setup({
+  sentence_length = "mixed", -- using a default configuration
+  comma_chance = 0.3, -- 30% chance to insert a comma
+  max_commas = 2, -- maximum 2 commas per sentence
+})
