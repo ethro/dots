@@ -9,7 +9,7 @@ mkdir -p "$TMP_DIR"
 cd "$HOME" || return
 
 dnf update -y
-dnf install -y git python3.14 unzip xz go vim-common jq man rust cargo
+dnf install -y git python3.14 unzip xz go vim-common jq man rust cargo tmux
 
 if ! [ -x "$(command -v nvim)" ]; then
     NVIM_VERSION=$(curl -s https://api.github.com/repos/neovim/neovim/releases/latest | jq -r '.tag_name')
@@ -80,6 +80,11 @@ if ! [ -x "$(command -v tree-sitter)" ]; then
     cp "$HOME/.cargo/bin/bat" "$LOCAL_BIN/"
 fi
 
+mkdir -p "$HOME/.config/tmux/plugins"
+git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
+
+$HOME/.config/tmux/plugins/tpm/scripts/install_plugins.sh
+
 nvim
 
 rm -rf "dev-setup.tar.gz"
@@ -87,7 +92,7 @@ rm -rf "dev-setup.tar.gz"
 cat <<'EOF' >setup.sh
 #!/bin/bash
 dnf update -y
-dnf install -y git python3.14 unzip xz go vim-common jq man rust cargo
+dnf install -y git python3.14 unzip xz go vim-common jq man rust cargo tmux
 
 tar -C /opt/ -xf nvim-linux-x86_64.tar.gz
 ln -sf /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/nvim
@@ -99,7 +104,7 @@ EOF
 chmod +x setup.sh
 
 rm "$HOME/.config/nvim/nvim-pack-lock.json"
-tar -czf dev-setup.tar.gz nvim-linux-x86_64.tar.gz .local/bin .local/share/yadm .local/share/nvim .local/state/nvim .cache/nvim setup.sh
+tar -czf dev-setup.tar.gz nvim-linux-x86_64.tar.gz .local/bin .local/share/yadm .local/share/nvim .local/state/nvim .cache/nvim .config/tmux setup.sh
 
 cp dev-setup.tar.gz /tmp/
 
