@@ -275,8 +275,16 @@ treesitter_context.setup({
 
 treesitter.install(vim
   .iter(languages)
-  :filter(function(language)
-    return not vim.tbl_contains(installed, language)
+  :filter(function(lang)
+    if not vim.list_contains(treesitter.get_installed(), lang) then
+      if vim.list_contains(treesitter.get_available(), lang) then
+        return true
+      else
+        return false
+      end
+    else
+      return false
+    end
   end)
   :totable())
 
@@ -343,9 +351,29 @@ require("mason-tool-installer").setup({
     "vulture",
     "yamlfmt",
     "yamllint",
+
+    -- extras
+    "shellcheck",
+    "api-linter",
+    "arduino-language-server",
+    "ast-grep",
+    "autotools-language-server",
+    "codebook",
+    "dockerfmt",
+    "gitlab-ci-ls",
+    "gitlint",
+    "pytest-language-server",
+    "rpm_lsp_server",
+    "rpmlint",
+    "rumdl",
+    "shellharden",
+    "systemd-lsp",
+    "systemdlint",
+    "yamlfix",
+    "zk",
+
     -- "jsonls",
     -- "shellcheck",
-    -- "shellharden",
     -- "ts_ls",
     -- "yamlls",
   },
